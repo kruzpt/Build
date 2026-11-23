@@ -1,0 +1,21 @@
+Bambu Studio official CLI validation
+====================================
+
+Application: Bambu Studio 02.09.01.70 (official Linux build)
+File: mealheiro-caldeirao-duende-v2-BAMBU-TESTADO.3mf
+Result: loaded successfully (exit code 0)
+
+size_x = 144.399994 mm
+size_y = 152.907684 mm
+size_z = 140.379913 mm
+number_of_facets = 820616
+number_of_parts = 14
+
+OrcaSlicer 2.5.2 validation also passed:
+- 1 assembled object
+- 4 volumes
+- painted duende volume: 737854 facets
+- MMU segmentation detected for extruders 1, 2, 3 and 4
+
+The previous V2-BAMBU-COMPATIVEL file failed in the same Orca loader and must
+not be used.
