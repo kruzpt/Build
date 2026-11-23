@@ -10,7 +10,7 @@ import trimesh
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SOURCE = HERE / "source/duende-original-multicolor.3mf"
-TARGET = ROOT / "downloads/mealheiro-caldeirao-duende-v2-MONTAGEM.3mf"
+TARGET = ROOT / "downloads/mealheiro-caldeirao-duende-v2-BAMBU-COMPATIVEL.3mf"
 CORE = "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"
 ET.register_namespace("", CORE)
 
@@ -53,32 +53,30 @@ duende_obj = ET.SubElement(resources, f"{{{CORE}}}object",
                            {"id": "4", "type": "model", "name": "Duende Meshy original"})
 duende_obj.append(deepcopy(duende_mesh))
 
-assembly = ET.SubElement(resources, f"{{{CORE}}}object",
-                         {"id": "100", "type": "model", "name": "Montagem final visual"})
-components = ET.SubElement(assembly, f"{{{CORE}}}components")
-ET.SubElement(components, f"{{{CORE}}}component", {"objectid": "1"})
-ET.SubElement(components, f"{{{CORE}}}component", {"objectid": "2"})
-ET.SubElement(components, f"{{{CORE}}}component", {"objectid": "3"})
-ET.SubElement(components, f"{{{CORE}}}component",
-              {"objectid": "4", "transform": "1.15 0 0 0 1.15 0 0 0 1.15 -25 -55 108"})
 build = ET.SubElement(model, f"{{{CORE}}}build")
-ET.SubElement(build, f"{{{CORE}}}item", {"objectid": "100", "printable": "1"})
+for object_id in (1, 2, 3):
+    ET.SubElement(build, f"{{{CORE}}}item", {"objectid": str(object_id), "printable": "1"})
+ET.SubElement(build, f"{{{CORE}}}item",
+              {"objectid": "4", "printable": "1",
+               "transform": "1.15 0 0 0 1.15 0 0 0 1.15 -25 -55 108"})
 model_xml = ET.tostring(model, encoding="utf-8", xml_declaration=True)
 
 settings = ET.Element("config")
-settings_object = ET.SubElement(settings, "object", {"id": "100"})
-ET.SubElement(settings_object, "metadata", {"key": "name", "value": "Mealheiro Caldeirao Duende V2 - montagem"})
 for part_id, name, extruder in ((1, "Caldeirao preto", 2),
                                 (2, "Ouro integrado", 3),
                                 (3, "Tampa roscada", 2),
                                 (4, "Duende pintado original", 1)):
+    settings_object = ET.SubElement(settings, "object", {"id": str(part_id)})
+    ET.SubElement(settings_object, "metadata", {"key": "name", "value": name})
+    ET.SubElement(settings_object, "metadata", {"key": "extruder", "value": str(extruder)})
     part = ET.SubElement(settings_object, "part", {"id": str(part_id), "subtype": "normal_part"})
     ET.SubElement(part, "metadata", {"key": "name", "value": name})
     ET.SubElement(part, "metadata", {"key": "extruder", "value": str(extruder)})
 plate = ET.SubElement(settings, "plate")
-instance = ET.SubElement(plate, "model_instance")
-ET.SubElement(instance, "metadata", {"key": "object_id", "value": "100"})
-ET.SubElement(instance, "metadata", {"key": "instance_id", "value": "0"})
+for instance_id, object_id in enumerate((1, 2, 3, 4)):
+    instance = ET.SubElement(plate, "model_instance")
+    ET.SubElement(instance, "metadata", {"key": "object_id", "value": str(object_id)})
+    ET.SubElement(instance, "metadata", {"key": "instance_id", "value": str(instance_id)})
 settings_xml = ET.tostring(settings, encoding="utf-8", xml_declaration=True)
 
 content_types = b'''<?xml version="1.0" encoding="UTF-8"?>
@@ -100,16 +98,17 @@ with ZipFile(TARGET, "w", ZIP_DEFLATED) as archive:
 with ZipFile(TARGET) as archive:
     assert archive.testzip() is None
     parsed = ET.fromstring(archive.read("3D/3dmodel.model"))
-    assert len(parsed.findall(f".//{{{CORE}}}build/{{{CORE}}}item")) == 1
-    assert len(parsed.findall(f".//{{{CORE}}}object")) == 5
+    assert len(parsed.findall(f".//{{{CORE}}}build/{{{CORE}}}item")) == 4
+    assert len(parsed.findall(f".//{{{CORE}}}object")) == 4
     assert archive.read("3D/3dmodel.model").count(b"paint_color=") == 737854
 
 report = {
     "file": TARGET.name,
     "configuration": "visual assembly only",
-    "build_items": 1,
+    "build_items": 4,
     "unique_mesh_object_ids": [1, 2, 3, 4],
     "external_component_paths": 0,
+    "container_objects_without_mesh": 0,
     "duplicate_cauldron_instances": 0,
     "duende_painted_faces_preserved": 737854,
     "geometry_parts": stats,

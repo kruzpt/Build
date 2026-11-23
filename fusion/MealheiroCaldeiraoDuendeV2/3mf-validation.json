@@ -1,7 +1,7 @@
 {
-  "file": "mealheiro-caldeirao-duende-v2-MONTAGEM.3mf",
+  "file": "mealheiro-caldeirao-duende-v2-BAMBU-COMPATIVEL.3mf",
   "configuration": "visual assembly only",
-  "build_items": 1,
+  "build_items": 4,
   "unique_mesh_object_ids": [
     1,
     2,
@@ -9,6 +9,7 @@
     4
   ],
   "external_component_paths": 0,
+  "container_objects_without_mesh": 0,
   "duplicate_cauldron_instances": 0,
   "duende_painted_faces_preserved": 737854,
   "geometry_parts": {
