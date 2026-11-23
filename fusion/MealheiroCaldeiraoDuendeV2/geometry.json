@@ -1,0 +1,114 @@
+{
+  "unit": "mm",
+  "target_printer": "Snapmaker U1",
+  "nominal_nozzle_mm": 0.4,
+  "cauldron_max_diameter_mm": 140,
+  "cauldron_height_mm": 112.0,
+  "wall_nominal_mm": 3,
+  "coin_slot_mm": [
+    45,
+    5
+  ],
+  "bottom_opening_mm": 80,
+  "thread": {
+    "pitch_mm": 3.2,
+    "turns": 2.55,
+    "radial_clearance_mm": 0.3,
+    "physical_tested": false
+  },
+  "duende_source_expected_mm": [
+    40.203,
+    48.535,
+    56.313
+  ],
+  "duende_scale": 1.15,
+  "duende_target_height_mm": 64.76,
+  "mesh_checks": {
+    "caldeirao_corpo": {
+      "watertight": true,
+      "winding_consistent": true,
+      "faces": 30144,
+      "bounds_mm": [
+        [
+          -70.4,
+          -70.0,
+          0.0
+        ],
+        [
+          70.4,
+          70.0,
+          112.0
+        ]
+      ]
+    },
+    "caldeirao_ouro": {
+      "watertight": true,
+      "winding_consistent": true,
+      "faces": 45934,
+      "bounds_mm": [
+        [
+          -72.2,
+          -69.8,
+          43.0
+        ],
+        [
+          72.2,
+          51.42,
+          111.76
+        ]
+      ]
+    },
+    "tampa_roscada": {
+      "watertight": true,
+      "winding_consistent": true,
+      "faces": 6684,
+      "bounds_mm": [
+        [
+          -43.0,
+          -43.0,
+          0.0
+        ],
+        [
+          43.0,
+          43.0,
+          13.3
+        ]
+      ]
+    },
+    "teste_rosca_femea": {
+      "watertight": true,
+      "winding_consistent": true,
+      "faces": 6428,
+      "bounds_mm": [
+        [
+          -48.0,
+          -48.0,
+          0.0
+        ],
+        [
+          48.0,
+          48.0,
+          14.0
+        ]
+      ]
+    },
+    "teste_rosca_macho": {
+      "watertight": true,
+      "winding_consistent": true,
+      "faces": 6684,
+      "bounds_mm": [
+        [
+          -43.0,
+          -43.0,
+          0.0
+        ],
+        [
+          43.0,
+          43.0,
+          13.3
+        ]
+      ]
+    }
+  },
+  "snapmaker_slicer_tested": false
+}
