@@ -1,0 +1,68 @@
+{
+  "file": "mealheiro-caldeirao-duende-v1-Snapmaker-U1.3mf",
+  "unit": "millimeter",
+  "assembly_parts": 4,
+  "duende_painted_faces_preserved": 737854,
+  "filament_mapping": {
+    "green": 1,
+    "black": 2,
+    "skin_gold": 3,
+    "orange": 4
+  },
+  "geometry_parts": {
+    "Caldeirao preto": {
+      "faces": 34000,
+      "watertight": true,
+      "bounds_mm": [
+        [
+          -70.4,
+          -70.0,
+          0.0
+        ],
+        [
+          70.4,
+          70.0,
+          112.0
+        ]
+      ],
+      "extruder": 2
+    },
+    "Ouro integrado": {
+      "faces": 25558,
+      "watertight": true,
+      "bounds_mm": [
+        [
+          -72.2,
+          -69.8,
+          43.0
+        ],
+        [
+          72.2,
+          33.0,
+          106.55
+        ]
+      ],
+      "extruder": 3
+    },
+    "Tampa roscada preta": {
+      "faces": 6684,
+      "watertight": true,
+      "bounds_mm": [
+        [
+          -43.0,
+          -43.0,
+          0.0
+        ],
+        [
+          43.0,
+          43.0,
+          13.3
+        ]
+      ],
+      "extruder": 2
+    }
+  },
+  "snapmaker_u1_profile_included": false,
+  "snapmaker_orca_import_tested": false,
+  "thread_physical_tested": false
+}
